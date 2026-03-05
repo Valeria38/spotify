@@ -1,8 +1,12 @@
 'use client'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
-import { useSession } from 'next-auth/react'
+import { signOut, useSession } from 'next-auth/react'
 import Image from 'next/image'
 import dynamic from 'next/dynamic'
+import { useAtom, useAtomValue } from 'jotai'
+import { playlistState, playlistIdState } from '../app/atoms/playlistAtom'
+import { useEffect } from 'react'
+import useSpotify from '@/hooks/useSpotify'
 
 const GradientSection = dynamic(() => import('./GradientSection'), {
     ssr: false,
@@ -10,11 +14,33 @@ const GradientSection = dynamic(() => import('./GradientSection'), {
 
 function Center() {
     const { data: session } = useSession()
+    const spotifyApi = useSpotify()
+    const playlistId = useAtomValue(playlistIdState)
+    const [playlist, setPlaylist] = useAtom(playlistState)
+
+    useEffect(() => {
+        if (spotifyApi.getAccessToken()) {
+            spotifyApi
+                .getPlaylist(playlistId, { market: 'ES' })
+                .then((data) => {
+                    console.log('getPlaylist: ', data.body)
+                    setPlaylist(data.body)
+                })
+                .catch((err) => {
+                    console.log('Something went wrong', err)
+                })
+        }
+    }, [spotifyApi, playlistId, setPlaylist])
+
+    const logOut = () => signOut()
 
     return (
-        <div className="grow">
+        <div className="scrollbar-hide h-screen grow overflow-y-scroll">
             <header className="absolute top-5 right-8">
-                <div className="flex cursor-pointer items-center space-x-3 rounded-full bg-red-300 p-1 pr-2 opacity-90 hover:opacity-80">
+                <div
+                    onClick={logOut}
+                    className="flex cursor-pointer items-center space-x-3 rounded-full bg-black p-1 pr-2 text-white opacity-90 hover:opacity-80"
+                >
                     {session?.user.image ? (
                         <Image
                             className="size-10 rounded-full"
@@ -31,7 +57,7 @@ function Center() {
                 </div>
             </header>
 
-            <GradientSection />
+            <GradientSection playlist={playlist} />
         </div>
     )
 }

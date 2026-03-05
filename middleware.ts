@@ -14,7 +14,7 @@ export async function middleware(request: NextRequest) {
     }
 
     if (!token && pathname !== '/login') {
-        return NextResponse.redirect(new URL('/login', 'http://127.0.0.1:3002'))
+        return NextResponse.redirect(new URL('/login', 'http://127.0.0.1:3000'))
     }
 }
 

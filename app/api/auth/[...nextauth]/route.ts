@@ -26,7 +26,7 @@ async function refreshAccessToken(token: JWT) {
     }
 }
 
-const handler = NextAuth({
+export const authOptions = NextAuth({
     providers: [
         SpotifyProvider({
             clientId: process.env.NEXT_PUBLIC_CLIENT_ID!,
@@ -67,4 +67,4 @@ const handler = NextAuth({
     },
 })
 
-export { handler as GET, handler as POST }
+export { authOptions as GET, authOptions as POST }
