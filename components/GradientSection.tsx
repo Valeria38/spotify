@@ -17,7 +17,7 @@ function GradientSection({
     playlist: SpotifyApi.SinglePlaylistResponse | null
 }) {
     const color = shuffle(colors).pop()
-    console.log(playlist?.images[0].url)
+    // console.log(playlist)
     return (
         <>
             <section

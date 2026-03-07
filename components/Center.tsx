@@ -13,15 +13,21 @@ const GradientSection = dynamic(() => import('./GradientSection'), {
 })
 
 function Center() {
-    const { data: session } = useSession()
+    const { data: session, status } = useSession()
+    console.log('my session: ', session)
     const spotifyApi = useSpotify()
     const playlistId = useAtomValue(playlistIdState)
     const [playlist, setPlaylist] = useAtom(playlistState)
 
+    console.log('playlistId', playlistId)
+
     useEffect(() => {
+        console.log('acces token ok', spotifyApi.getAccessToken())
+
+        if (status === 'loading') return
         if (spotifyApi.getAccessToken()) {
             spotifyApi
-                .getPlaylist(playlistId, { market: 'ES' })
+                .getPlaylist(playlistId)
                 .then((data) => {
                     console.log('getPlaylist: ', data.body)
                     setPlaylist(data.body)
@@ -30,7 +36,7 @@ function Center() {
                     console.log('Something went wrong', err)
                 })
         }
-    }, [spotifyApi, playlistId, setPlaylist])
+    }, [spotifyApi, playlistId, setPlaylist, status])
 
     const logOut = () => signOut()
 

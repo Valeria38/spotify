@@ -1,5 +1,7 @@
+import { currentTrackIdState, isPlayingState } from '@/app/atoms/songAtom'
 import useSpotify from '@/hooks/useSpotify'
 import { msToMinsAndSecs } from '@/lib/time'
+import { useAtom } from 'jotai'
 import Image from 'next/image'
 
 type Props = {
@@ -9,9 +11,22 @@ type Props = {
 
 function Song({ order, track }: Props) {
     const spotifyApi = useSpotify()
+    const [currentTrackId, setCurrentTrackId] = useAtom(currentTrackIdState)
+    const [isPlaying, setIsPlaying] = useAtom(isPlayingState)
+
+    const playSong = () => {
+        setIsPlaying(!isPlaying)
+        setCurrentTrackId(track.item.id)
+        spotifyApi.play({
+            uris: [track.item.uri],
+        })
+    }
 
     return (
-        <div className="grid cursor-pointer grid-cols-2 rounded-lg px-5 py-4 text-gray-500 hover:bg-gray-900">
+        <div
+            onClick={playSong}
+            className="grid cursor-pointer grid-cols-2 rounded-lg px-5 py-4 text-gray-500 hover:bg-gray-900"
+        >
             <div className="flex items-center space-x-4">
                 <p>{order + 1}</p>
                 <Image

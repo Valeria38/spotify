@@ -3,6 +3,7 @@ import Sidebar from '@/components/Sidebar'
 import { getServerSession } from 'next-auth'
 import { authOptions } from './api/auth/[...nextauth]/route'
 import { redirect } from 'next/navigation'
+import Player from '@/components/Player'
 
 export default async function Home() {
     const session = await getServerSession(authOptions)
@@ -15,7 +16,9 @@ export default async function Home() {
                 <Sidebar />
                 <Center />
             </main>
-            <div>{/* Player */}</div>
+            <div className="b-0 sticky">
+                <Player />
+            </div>
         </div>
     )
 }

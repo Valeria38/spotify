@@ -6,6 +6,7 @@ function Songs() {
     const playlist = useAtomValue<SpotifyApi.SinglePlaylistResponse | null>(
         playlistState,
     )
+    console.log('PLAYLIST', playlist)
     const tracksArray =
         // playlist?.tracks?.items ||
         playlist?.items?.items || []
@@ -15,15 +16,16 @@ function Songs() {
 
     return (
         <div className="flex flex-col space-y-1 px-8 pb-20 text-white">
-            {tracksArray.length > 0 ? (
-                tracksArray.map((item, i) => (
-                    <Song key={item.item.id} order={i} track={item} />
-                ))
+            {/* {tracksArray.length > 0 ? ( */}
+            {tracksArray.map((item, i) => (
+                <Song key={item.item.id} order={i} track={item} />
+            ))}
+            {/* ))
             ) : (
                 <p className="mx-10 text-lg lg:text-xl">
                     Private playlists are not availible.
                 </p>
-            )}
+            )} */}
         </div>
     )
 }

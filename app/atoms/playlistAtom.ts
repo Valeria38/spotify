@@ -1,6 +1,6 @@
 import { atom } from 'jotai'
 
-export const playlistIdState = atom('1EfyAPUFfDLLfy6tU0g1qZ')
+export const playlistIdState = atom('17aJTDQstK40YCnQW1tMOB')
 export const playlistState = atom<SpotifyApi.SinglePlaylistResponse | null>(
     null,
 )
