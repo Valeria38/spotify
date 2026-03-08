@@ -25,3 +25,9 @@ body {
     color: var(--foreground);
     font-family: Arial, Helvetica, sans-serif;
 }
+
+@layer components {
+    .button {
+        @apply h-5 w-5 transform cursor-pointer transition duration-100 ease-out hover:scale-125;
+    }
+}

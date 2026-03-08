@@ -16,7 +16,7 @@ export default async function Home() {
                 <Sidebar />
                 <Center />
             </main>
-            <div className="b-0 sticky">
+            <div className="sticky bottom-0">
                 <Player />
             </div>
         </div>

@@ -5,10 +5,10 @@ import {
     MagnifyingGlassIcon,
     BuildingLibraryIcon,
     PlusCircleIcon,
-    HeartIcon,
     RssIcon,
 } from '@heroicons/react/24/outline'
-import { signOut, useSession } from 'next-auth/react'
+import { HeartIcon } from '@heroicons/react/24/solid'
+import { useSession } from 'next-auth/react'
 import { useEffect, useState } from 'react'
 import { playlistIdState } from '../app/atoms/playlistAtom'
 import { useAtom } from 'jotai'
@@ -32,7 +32,7 @@ function Sidebar({}: Props) {
     }, [session, spotifyApi])
 
     return (
-        <div className="scrollbar-hide hidden h-screen max-w-60 overflow-y-scroll border-r border-gray-500 p-5 text-xs text-gray-500 sm:max-w-48 md:inline-flex lg:text-sm">
+        <div className="scrollbar-hide hidden h-screen max-w-60 overflow-y-scroll border-r border-gray-800 p-5 pb-36 text-xs text-gray-500 sm:max-w-48 md:inline-flex lg:text-sm">
             <div className="space-y-4">
                 <button className="flex items-center space-x-2 hover:text-white">
                     <HomeIcon className="size-5" />
@@ -53,11 +53,11 @@ function Sidebar({}: Props) {
                     <p>Create Playlist</p>
                 </button>
                 <button className="flex items-center space-x-2 hover:text-white">
-                    <HeartIcon className="size-5" />
+                    <HeartIcon className="size-5 text-blue-500" />
                     <p>Liked songs</p>
                 </button>
                 <button className="flex items-center space-x-2 hover:text-white">
-                    <RssIcon className="size-5" />
+                    <RssIcon className="size-5 text-green-700" />
                     <p>Your episodes</p>
                 </button>
                 <hr className="border-t-[0.1px] border-gray-900" />

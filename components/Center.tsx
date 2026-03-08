@@ -14,16 +14,11 @@ const GradientSection = dynamic(() => import('./GradientSection'), {
 
 function Center() {
     const { data: session, status } = useSession()
-    console.log('my session: ', session)
     const spotifyApi = useSpotify()
     const playlistId = useAtomValue(playlistIdState)
     const [playlist, setPlaylist] = useAtom(playlistState)
 
-    console.log('playlistId', playlistId)
-
     useEffect(() => {
-        console.log('acces token ok', spotifyApi.getAccessToken())
-
         if (status === 'loading') return
         if (spotifyApi.getAccessToken()) {
             spotifyApi
