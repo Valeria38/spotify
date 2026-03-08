@@ -7,6 +7,7 @@ import { useAtom, useAtomValue } from 'jotai'
 import { playlistState, playlistIdState } from '../app/atoms/playlistAtom'
 import { useEffect } from 'react'
 import useSpotify from '@/hooks/useSpotify'
+import { SpotifyPlaylist } from './Songs'
 
 const GradientSection = dynamic(() => import('./GradientSection'), {
     ssr: false,
@@ -24,8 +25,7 @@ function Center() {
             spotifyApi
                 .getPlaylist(playlistId)
                 .then((data) => {
-                    console.log('getPlaylist: ', data.body)
-                    setPlaylist(data.body)
+                    setPlaylist(data.body as unknown as SpotifyPlaylist)
                 })
                 .catch((err) => {
                     console.log('Something went wrong', err)

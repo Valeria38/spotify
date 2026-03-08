@@ -30,13 +30,12 @@ function Player() {
     const [volume, setVolume] = useAtom(volumeAtomState)
 
     const songInfo = useSongInfo()
-    console.log('songInfo', songInfo)
 
     const fetchCurrentSong = useCallback(() => {
         if (!songInfo) {
             spotifyApi.getMyCurrentPlayingTrack().then((data) => {
                 console.log('now playing', data.body?.item)
-                setCurrentTrackId(data.body?.item?.id)
+                setCurrentTrackId(data.body?.item?.id ?? null)
                 spotifyApi.getMyCurrentPlaybackState().then((data) => {
                     setIsPlaying(data.body?.is_playing)
                 })

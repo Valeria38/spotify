@@ -6,11 +6,13 @@ import { useEffect, useState } from 'react'
 export function useSongInfo() {
     const spotifyApi = useSpotify()
     const [currentTrackId, setCurrentTrackId] = useAtom(currentTrackIdState)
-    const [songInfo, setSongInfo] = useState(null)
+    const [songInfo, setSongInfo] = useState<SpotifyApi.TrackObjectFull | null>(
+        null,
+    )
     useEffect(() => {
         const fetchSongInfo = async () => {
             if (currentTrackId) {
-                const trackInfo = await fetch(
+                const trackInfo: SpotifyApi.TrackObjectFull = await fetch(
                     `https://api.spotify.com/v1/tracks/${currentTrackId}`,
                     {
                         headers: {

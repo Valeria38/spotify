@@ -1,6 +1,6 @@
 import { shuffle } from 'lodash'
 import Image from 'next/image'
-import Songs from './Songs'
+import Songs, { SpotifyPlaylist } from './Songs'
 
 const colors = [
     'from-indigo-500',
@@ -11,13 +11,9 @@ const colors = [
     'from-pink-500',
     'from-purple-500',
 ]
-function GradientSection({
-    playlist,
-}: {
-    playlist: SpotifyApi.SinglePlaylistResponse | null
-}) {
+function GradientSection({ playlist }: { playlist: SpotifyPlaylist | null }) {
     const color = shuffle(colors).pop()
-    // console.log(playlist)
+
     return (
         <>
             <section
